@@ -16,7 +16,7 @@ https://raw.githubusercontent.com/4WorldPeace/shadowrocket-config/main/shadowroc
 
 - **100% 机场无关（仅留 `AI` 单一分组）**：彻底砍掉绑定节点命名的地区自动测速组，后台 **0 轮询测速耗电**。除 `AI` 独立成组（默认跟随首页 `PROXY`，亦可点进组内从任意订阅/本地节点中单独指定美国家宽）外，其余海外流量统一走首页选定的 `PROXY`，国内统一走 `DIRECT`。
 - **超轻量防杀后台**：白名单模式下砍掉冗余海外大规则集（`Global.list` / `ProxyLite.list`），常驻内存大幅瘦身，彻底告别 iOS 50MB Jetsam 杀隧道引发的国内外同时断流卡顿。
-- **精准国内直连 & 零泄漏**：`dns-direct-system = false` 统一走阿里/腾讯 1-RTT 公共 DNS；`GEOIP,CN,DIRECT` 兜底识别未收录的国内冷门域名不绕路；海外流量交由 `FINAL,PROXY,force-remote-dns` 远端解析。
+- **零 DNS 泄漏 & 极速直连**：`dns-direct-system = false` 统一走阿里/腾讯 1-RTT 公共 DNS；国内直连由 `China_Domain.list` 哈希表高速命中，IP 兜底强制 `GEOIP,CN,DIRECT,no-resolve`，未知与海外域名全部交由 `FINAL,PROXY,force-remote-dns` 远端解析，100% 不向本地 DNS 泄漏海外域名。
 - **关闭 IPv6 + 仅对代理屏蔽 QUIC (`block-quic = all-proxy`)**：放行国内直连 App 的 HTTP/3 秒开，同时根治海外代理 UDP 443 QoS 丢包限速。
 
 ## 推荐客户端设置
