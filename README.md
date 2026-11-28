@@ -15,9 +15,9 @@ https://raw.githubusercontent.com/4WorldPeace/shadowrocket-config/main/shadowroc
 ## 核心设计
 
 - **100% 机场无关（仅留 `AI` 单一分组）**：彻底砍掉绑定节点命名的地区自动测速组，后台 **0 轮询测速耗电**。除 `AI` 独立成组（默认跟随首页 `PROXY`，亦可点进组内从任意订阅/本地节点中单独指定美国家宽）外，其余海外流量统一走首页选定的 `PROXY`，国内统一走 `DIRECT`。
-- **超轻量防杀后台**：总计仅约 **1,600 条**核心分流规则 + 51KB 国内域名 `DOMAIN-SET` 哈希表（相比常见懒人配置缩减 96% 以上），常驻内存微乎其微，彻底告别 iOS 50MB Jetsam 杀隧道断流。
-- **零同步 DNS 阻塞 & 零泄漏**：全部 IP 规则 100% 强制携带 `no-resolve`；国内直连优先走本地运营商系统缓存秒开，未知与海外域名交由 `FINAL,PROXY,force-remote-dns` 在代理隧道远端解析。
-- **关闭 IPv6 + 全量屏蔽 QUIC (`block-quic = all`)**：根治移动蜂窝双栈超时转圈与 UDP 443 QoS 丢包限速。
+- **超轻量防杀后台**：白名单模式下砍掉冗余海外大规则集（`Global.list` / `ProxyLite.list`），常驻内存大幅瘦身，彻底告别 iOS 50MB Jetsam 杀隧道引发的国内外同时断流卡顿。
+- **精准国内直连 & 零泄漏**：`dns-direct-system = false` 统一走阿里/腾讯 1-RTT 公共 DNS；`GEOIP,CN,DIRECT` 兜底识别未收录的国内冷门域名不绕路；海外流量交由 `FINAL,PROXY,force-remote-dns` 远端解析。
+- **关闭 IPv6 + 仅对代理屏蔽 QUIC (`block-quic = all-proxy`)**：放行国内直连 App 的 HTTP/3 秒开，同时根治海外代理 UDP 443 QoS 丢包限速。
 
 ## 推荐客户端设置
 
