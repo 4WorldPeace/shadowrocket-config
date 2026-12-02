@@ -15,8 +15,8 @@ https://raw.githubusercontent.com/4WorldPeace/shadowrocket-config/main/shadowroc
 ## 核心设计
 
 - **100% 机场无关（仅留 `AI` 单一分组）**：彻底砍掉绑定节点命名的地区自动测速组，后台 **0 轮询测速耗电**。`AI` 组覆盖主流 AI 服务与 Google 账号/搜索轻流量核心（默认跟随首页 `PROXY`，亦可单独锁美国家宽防锁区与验证码）；YouTube、Google Drive/Photos、下载更新 CDN 等大流量服务前置回流 `PROXY`，国内直连走 `DIRECT`。
-- **超轻量防杀后台**：白名单模式下砍掉冗余海外大规则集（`Global.list` / `ProxyLite.list`），常驻内存大幅瘦身，彻底告别 iOS 50MB Jetsam 杀隧道引发的国内外同时断流卡顿。
-- **零 DNS 泄漏 & 极速直连**：`dns-direct-system = false` 统一走阿里/腾讯 1-RTT 公共 DNS；国内直连由 `ChinaMaxNoIP_Domain.list`（11 万+ 域名）与 `Apple_Domain.list` 哈希表高速命中，IP 兜底强制 `GEOIP,CN,DIRECT,no-resolve`，未知与海外域名全部交由 `FINAL,PROXY,force-remote-dns` 远端解析，100% 不向本地 DNS 泄漏海外域名。
+- **超轻量防杀后台**：全量规则严格控制在约 6,600 条内（总外部数据仅 ~119KB，坚决不用 11 万条 `ChinaMax` 大表与冗余海外大规则集），常驻内存大幅瘦身，彻底告别刷抖音/TikTok 高并发触发 iOS 50MB Jetsam 杀隧道导致的国内外同时断流卡顿。
+- **小程序 100% 连通 & 高频海外零泄漏**：`dns-direct-system = false` 统一走阿里/腾讯 1-RTT 公共 DNS；常规国内站点由轻量 `China_Domain.list` + `Apple_Domain.list` 秒级命中，未收录的冷门微信小程序与中小国内 App 由 `GEOIP,CN,DIRECT` 精准兜底直连；AI、Google、YouTube、TikTok、Telegram、主流海外社交/流媒体与 IP/DNS 测漏站全部前置走 Fake-IP 远端解析。
 - **关闭 IPv6 + 仅对代理屏蔽 QUIC (`block-quic = all-proxy`)**：放行国内直连 App 的 HTTP/3 秒开，同时根治海外代理 UDP 443 QoS 丢包限速。
 
 ## 推荐客户端设置
